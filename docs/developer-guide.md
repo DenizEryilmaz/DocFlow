@@ -249,7 +249,7 @@ Donanım: Windows 11, RTX 5060 (`8151 MB VRAM`), 12 mantıksal CPU çekirdeği, 
 
 ### M4 — GPUFlow v0.3.0 Orkestrasyonu ve E5
 - `src/docflow/integrations/gpuflow_adapter.py`: `DocFlowPreflightAdapter` (CPU, 0 VRAM), `DocFlowDoclingAdapter` (GPU/CPU `load`/`unload`), `DocFlowEmbedAdapter` (GPU/CPU `load`/`unload`) ve `GPUFlowIngestionOrchestrator` (`StageCheckpointStore` + `TelemetryRecorder`, `SequentialPolicy` / `StageBatchingPolicy` / `ResourceAwarePolicy`).
-- E5 gerçek RTX 5060 benchmark (`benchmarks/run_m4_e5_gpuflow.py`): 1200 MB sıkı VRAM bütçesinde `resource_aware` ile **%85.71 daha az model değişimi** ve **%69.06 daha kısa makespan**.
+- E5 GPUFlow deneyi (`benchmarks/run_m4_e5_gpuflow.py`): İlk ölçümde 1.200 MiB **simüle edilmiş VRAM bütçesiyle** `resource_aware` model geçişlerini 7’den 1’e düşürdü. İlk canlı RTX 5060 koşuları görev kabulünde durdu. [Deney yöntemi ve sonuçlar](./benchmark-methodology.md#gpu-scheduling-e5)
 
 ### M5 — Yerel Ollama, Opt-In Ücretsiz Bulut Sağlayıcılar, Güvenlik ve Telemetri
 - `src/docflow/providers/{base.py, cache.py, ollama.py, cloud.py}`: `OllamaAnswerProvider` (`gemma4:e4b-it-qat`), `GeminiFreeProvider`, `GroqFreeProvider` (ücretsiz model izin listesi, `cloud_opt_in=True` + gizli belge çıkış engeli, günlük kota, 429 üstel geri çekilme, tenant+snapshot izole önbellek, `verify_provider_claims()`).

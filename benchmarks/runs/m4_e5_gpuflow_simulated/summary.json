@@ -1,0 +1,221 @@
+{
+  "experiment": "E5_gpuflow_scheduling",
+  "started_at": "2026-12-07T19:18:32.813700+00:00",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060",
+  "pytorch_version": "2.12.0+cu130",
+  "documents": [
+    "ax200_r1",
+    "ax200_r2_a",
+    "th510_corp_std",
+    "th510_plant_note"
+  ],
+  "scenarios": {
+    "simulated": {
+      "admission": "simulated_1200_mib_vram_budget",
+      "policies": {
+        "sequential": {
+          "status": "completed",
+          "wall_sec": 49.4502,
+          "gpuflow_version": "0.3.0",
+          "model_loads": 8,
+          "model_switches": 7,
+          "model_unloads": 8,
+          "completed_tasks": 12,
+          "embedded_documents": [
+            {
+              "doc_id": "ax200_r1",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "ax200_r2_a",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "th510_corp_std",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "th510_plant_note",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            }
+          ],
+          "failed_tasks": {},
+          "blocked_tasks": {},
+          "cleanup_errors": [],
+          "telemetry_errors": [],
+          "pytorch_peak_allocated_mib": 1109.36,
+          "resources_before": {
+            "total_vram_mb": 1200,
+            "free_vram_mb": 1200,
+            "reserved_vram_mb": 0,
+            "total_ram_mb": 16384,
+            "free_ram_mb": 12288,
+            "reserved_ram_mb": 0,
+            "device_id": "fake-gpu:0",
+            "source": "stateful_fake",
+            "gpu_available": true,
+            "probe_ok": true,
+            "error": "",
+            "timestamp": "2026-12-07T19:18:34.243600+00:00"
+          },
+          "resources_after": {
+            "total_vram_mb": 1200,
+            "free_vram_mb": 1200,
+            "reserved_vram_mb": 0,
+            "total_ram_mb": 16384,
+            "free_ram_mb": 12288,
+            "reserved_ram_mb": 0,
+            "device_id": "fake-gpu:0",
+            "source": "stateful_fake",
+            "gpu_available": true,
+            "probe_ok": true,
+            "error": "",
+            "timestamp": "2026-12-07T19:19:23.698812+00:00"
+          },
+          "ram_safety_margin_mib": 1024,
+          "vram_safety_margin_mib": 50,
+          "telemetry": "telemetry_simulated_sequential.jsonl"
+        },
+        "stage_batching": {
+          "status": "completed",
+          "wall_sec": 10.9411,
+          "gpuflow_version": "0.3.0",
+          "model_loads": 2,
+          "model_switches": 1,
+          "model_unloads": 2,
+          "completed_tasks": 12,
+          "embedded_documents": [
+            {
+              "doc_id": "ax200_r1",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "ax200_r2_a",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "th510_corp_std",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "th510_plant_note",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            }
+          ],
+          "failed_tasks": {},
+          "blocked_tasks": {},
+          "cleanup_errors": [],
+          "telemetry_errors": [],
+          "pytorch_peak_allocated_mib": 1109.36,
+          "resources_before": {
+            "total_vram_mb": 1200,
+            "free_vram_mb": 1200,
+            "reserved_vram_mb": 0,
+            "total_ram_mb": 16384,
+            "free_ram_mb": 12288,
+            "reserved_ram_mb": 0,
+            "device_id": "fake-gpu:0",
+            "source": "stateful_fake",
+            "gpu_available": true,
+            "probe_ok": true,
+            "error": "",
+            "timestamp": "2026-12-07T19:19:23.698937+00:00"
+          },
+          "resources_after": {
+            "total_vram_mb": 1200,
+            "free_vram_mb": 1200,
+            "reserved_vram_mb": 0,
+            "total_ram_mb": 16384,
+            "free_ram_mb": 12288,
+            "reserved_ram_mb": 0,
+            "device_id": "fake-gpu:0",
+            "source": "stateful_fake",
+            "gpu_available": true,
+            "probe_ok": true,
+            "error": "",
+            "timestamp": "2026-12-07T19:19:34.642506+00:00"
+          },
+          "ram_safety_margin_mib": 1024,
+          "vram_safety_margin_mib": 50,
+          "telemetry": "telemetry_simulated_stage_batching.jsonl"
+        },
+        "resource_aware": {
+          "status": "completed",
+          "wall_sec": 11.7631,
+          "gpuflow_version": "0.3.0",
+          "model_loads": 2,
+          "model_switches": 1,
+          "model_unloads": 2,
+          "completed_tasks": 12,
+          "embedded_documents": [
+            {
+              "doc_id": "ax200_r1",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "ax200_r2_a",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "th510_corp_std",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "th510_plant_note",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            }
+          ],
+          "failed_tasks": {},
+          "blocked_tasks": {},
+          "cleanup_errors": [],
+          "telemetry_errors": [],
+          "pytorch_peak_allocated_mib": 1109.36,
+          "resources_before": {
+            "total_vram_mb": 1200,
+            "free_vram_mb": 1200,
+            "reserved_vram_mb": 0,
+            "total_ram_mb": 16384,
+            "free_ram_mb": 12288,
+            "reserved_ram_mb": 0,
+            "device_id": "fake-gpu:0",
+            "source": "stateful_fake",
+            "gpu_available": true,
+            "probe_ok": true,
+            "error": "",
+            "timestamp": "2026-12-07T19:19:34.642602+00:00"
+          },
+          "resources_after": {
+            "total_vram_mb": 1200,
+            "free_vram_mb": 1200,
+            "reserved_vram_mb": 0,
+            "total_ram_mb": 16384,
+            "free_ram_mb": 12288,
+            "reserved_ram_mb": 0,
+            "device_id": "fake-gpu:0",
+            "source": "stateful_fake",
+            "gpu_available": true,
+            "probe_ok": true,
+            "error": "",
+            "timestamp": "2026-12-07T19:19:46.407838+00:00"
+          },
+          "ram_safety_margin_mib": 1024,
+          "vram_safety_margin_mib": 50,
+          "telemetry": "telemetry_simulated_resource_aware.jsonl"
+        }
+      }
+    }
+  }
+}

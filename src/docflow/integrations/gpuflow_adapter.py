@@ -60,7 +60,6 @@ from gpuflow import (
     file_sha256,
 )
 
-from docflow.parsing.chunker import LayoutAwareChunker
 from docflow.parsing.docling_adapter import DoclingLayoutOCRAdapter
 from docflow.parsing.pdf_backend import BaselineDocumentParser
 
@@ -273,7 +272,7 @@ class DocFlowDoclingAdapter:
 
 
 class DocFlowEmbedAdapter:
-    """2nd-stage layout/table packaging & chunking adapter (zero RAG/embedding dependency in DocFlow)."""
+    """Package parsed text and optionally run a local embedding model for batch experiments."""
 
     name = "docflow_embed"
 
@@ -291,7 +290,7 @@ class DocFlowEmbedAdapter:
         self.device = device
         self.stateful_probe = stateful_probe
         self.model_vram_mb = model_vram_mb
-        self._chunker: LayoutAwareChunker | None = None
+        self._encoder: Any = None
         self.loaded_models: set[str] = set()
         self.load_count = 0
         self.unload_count = 0
@@ -310,7 +309,10 @@ class DocFlowEmbedAdapter:
         if model in self.loaded_models:
             return 0.0
         t0 = time.perf_counter()
-        self._chunker = LayoutAwareChunker()
+        if self.use_neural:
+            from sentence_transformers import SentenceTransformer
+
+            self._encoder = SentenceTransformer(model, device=self.device)
         self.loaded_models.add(model)
         self.load_count += 1
         if self.stateful_probe is not None:
@@ -321,7 +323,7 @@ class DocFlowEmbedAdapter:
         if model not in self.loaded_models:
             return 0.0
         t0 = time.perf_counter()
-        self._chunker = None
+        self._encoder = None
         self.loaded_models.discard(model)
         self.unload_count += 1
         if self.stateful_probe is not None:
@@ -343,14 +345,21 @@ class DocFlowEmbedAdapter:
         raw = json.loads(parsed_path.read_text(encoding="utf-8"))
         texts: list[str] = list(raw.get("texts") or [])
 
-        if self._chunker is None:
+        if task.model not in self.loaded_models:
             self.load(task.model)
 
-        out_payload = {
+        out_payload: dict[str, Any] = {
             "doc_id": raw["doc_id"],
             "chunk_count": len(texts),
             "stage_model": task.model,
         }
+        if self._encoder is not None:
+            passages = [f"passage: {text}" for text in texts] if "e5" in task.model.lower() else texts
+            vectors = self._encoder.encode(passages, normalize_embeddings=True, show_progress_bar=False)
+            out_payload.update(
+                embedding_count=len(vectors),
+                embedding_device=str(self._encoder.device),
+            )
         artifact = _write_json_artifact(self.artifact_dir / f"{task.id.replace('::', '_')}.json", out_payload)
         return TaskResult(
             task_id=task.id,

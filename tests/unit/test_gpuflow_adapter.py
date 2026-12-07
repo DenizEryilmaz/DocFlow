@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
+import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -68,6 +71,39 @@ def test_gpuflow_checkpoint_resume_and_invalidation(tmp_path: Path) -> None:
     rep3, sum3 = orch.run_batch(modified_items, policy_name="resource_aware", job_id="run-3")
     assert rep3.status == "completed"
     assert sum3.cache_hits == 3  # Only unmodified doc's 3 stages hit cache
+
+
+def test_gpuflow_neural_stage_encodes_parsed_text(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[tuple[str, str]] = []
+    passages: list[str] = []
+
+    class Encoder:
+        def __init__(self, model: str, *, device: str) -> None:
+            calls.append((model, device))
+            self.device = device
+
+        def encode(
+            self, texts: list[str], *, normalize_embeddings: bool, show_progress_bar: bool,
+        ) -> list[list[float]]:
+            assert normalize_embeddings and not show_progress_bar
+            passages.extend(texts)
+            return [[0.0, 1.0] for _ in texts]
+
+    monkeypatch.setitem(sys.modules, "sentence_transformers", SimpleNamespace(SentenceTransformer=Encoder))
+    item = _make_items(limit=1)[0]
+    orchestrator = GPUFlowIngestionOrchestrator(
+        tmp_path, use_docling=False, use_neural=True, device="cpu", enable_checkpoints=False,
+        resource_manager=ResourceManager(probe=CpuOnlyProbe(total_ram_mb=16384, free_ram_mb=12000)),
+    )
+    report, summary = orchestrator.run_batch([item], policy_name="sequential")
+
+    assert summary.status == "completed"
+    assert calls == [("intfloat/multilingual-e5-small", "cpu")]
+    assert passages and all(text.startswith("passage: ") for text in passages)
+    packaged = report.results[f"embed::{item.doc_id}"].artifacts["packaged"]
+    payload = json.loads(Path(packaged.path).read_text(encoding="utf-8"))
+    assert payload["embedding_count"] == len(passages)
+    assert payload["embedding_device"] == "cpu"
 
 
 def test_gpuflow_tight_vram_reduces_switches_with_batching_and_resource_aware(tmp_path: Path) -> None:

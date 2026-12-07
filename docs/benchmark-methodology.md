@@ -18,3 +18,32 @@ Bu belge DocFlow'un mühendislik hipotezlerini doğrulamak için uygulanan deney
 | **E1** | Ayrıştırma & Yönlendirme | `native_only` vs `always_docling_ocr` vs `adaptive_router` | Anahtar alan doğruluğu, taranmış sayfa doğruluğu, sayfa/sn, escalation oranı, RSS RAM / GPU VRAM |
 | **E2** | Qdrant Hibrit Arama & Rerank | `qdrant_bm25` vs `qdrant_neural_dense` (`multilingual-e5-small`) vs `qdrant_hybrid_rrf` vs `qdrant_hybrid_rrf_rerank` (`mmarco-mMiniLMv2`) | `Recall@1`, `Recall@5`, `MRR@10`, `nDCG@10`, Exact-SKU Top-1, Uçtan uca doğruluk, P50/P95 gecikme |
 | **E3** | Revizyon Çözümleyici Ablation | `unfiltered_rag` vs `metadata_approved_only_filter` vs `full_docflow_resolver` | Yanlış revizyon oranı, geçerli kanıt `Recall@5`, durum doğruluğu, `Conflict/Abstain F1` |
+
+## GPU Scheduling E5
+
+GPUFlow adaptörü CPU ön kontrolü, Docling OCR ve deney için etkinleştirilen `multilingual-e5-small` embedding aşamasını bir iş grafiğinde çalıştırır. DocFlow REST paketleme akışı belgeyi hazırlayıp dışa aktarır. E5 deneyi, RAG tarafındaki embedding aşamasını da ölçüme katar.
+
+- **Canlı koşu** sistem RAM’ini ve GPU belleğini işletim sisteminden ve `nvidia-smi` aracından okur.
+- **Simülasyon** zamanlayıcıya 1.200 MiB VRAM bütçesi bildirir. Bu bütçe CUDA ayırıcısına uygulanan bir sınır değildir. Model geçişi sayıları zamanlayıcı telemetrisinden, PyTorch tepe ayırımı ise mevcut Python sürecinden gelir.
+
+GPUFlow, CUDA destekli PyTorch ve model dosyalarının kurulu olduğu ortamda DocFlow’un `.[parsing,benchmark,dev]` eklerini yükleyin. Depo kökünden canlı koşuyu başlatabilirsiniz.
+
+```powershell
+python benchmarks/run_m4_e5_gpuflow.py --scenario host
+```
+
+`--policy` ile yalnızca seçilen politikayı çalıştırabilirsiniz. `--host-ram-safety-margin-mib 0` yalnızca deney süresince ek RAM rezervini kaldırır. Görevlerin RAM ve canlı VRAM kabul kontrolleri çalışmaya devam eder. Çıktı ayrı bir klasöre yazılır ve başarısız görevlerin nedenleri, başlangıç/bitiş kaynak değerleri ve tamamlanan embedding sayıları kaydedilir.
+
+İlk E5 raporundaki **7 → 1 model geçişi** simüle edilmiş bütçede gözlendi. İlk canlı koşular `TEMPORARY_PRESSURE` ile yarıda kaldı. E5 embedding aşamasının model çıkarımı doğrulandıktan sonra simülasyon tekrarlandı. Üç politika da 12 görevi ve 34 CUDA embedding’ini tamamladı. Model geçişleri yine 7, 1 ve 1 olarak ölçüldü. [İlk rapor](../benchmarks/runs/m4_e5_gpuflow/summary.json) · [Simülasyon tekrarı](../benchmarks/runs/m4_e5_gpuflow_simulated/summary.json)
+
+### Canlı RTX 5060 tekrar ölçümü
+
+Üç politika, aynı dört PDF üzerinde ayrı Python süreçlerinde çalıştırıldı. Her politika 12 görevi tamamladı ve CUDA üzerinde 34 embedding üretti. Bu tekrarda ek RAM rezervi 0 MiB olarak ayarlandı ve varsayılan 512 MiB VRAM rezervi kullanıldı.
+
+| Politika | Model geçişi | Süre | PyTorch tepe ayırımı | Örneklenen cihaz geneli tepe VRAM |
+| --- | ---: | ---: | ---: | ---: |
+| `sequential` | 7 | 57,30 sn | 1.109 MiB | 4.957 MiB |
+| `stage_batching` | 1 | 40,23 sn | 933 MiB | 4.897 MiB |
+| `resource_aware` | 1 | 38,21 sn | 933 MiB | 4.906 MiB |
+
+Süreler politika başına bir koşudan geliyor. Cihaz geneli VRAM örnekleri diğer süreçlerin kullanımını da içeriyor. [Canlı ölçüm raporu ve telemetri](../benchmarks/runs/m4_e5_gpuflow_live/)

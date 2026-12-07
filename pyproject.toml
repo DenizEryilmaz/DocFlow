@@ -33,6 +33,9 @@ parsing = [
     "docling>=2.15.0",
     "docling-core>=2.15.0",
 ]
+benchmark = [
+    "sentence-transformers>=3.4.0",
+]
 observability = [
     "opentelemetry-api>=1.29.0",
     "opentelemetry-sdk>=1.29.0",
