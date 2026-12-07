@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.local/
+data/
+artifacts/
+benchmarks/runs/*/raw_cache/
+benchmarks/external_data/
+fixtures/corpus/
+fixtures/corpus_m2/
+frontend/node_modules/
+frontend/dist/
+.demo_state/

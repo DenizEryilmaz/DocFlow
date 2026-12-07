@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docflow"
+version = "0.3.0"
+description = "Deterministic pre-RAG document preparation, layout/OCR extraction, and versioned packaging service"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+authors = [{ name = "Deniz Eryilmaz" }]
+dependencies = [
+    "fastapi>=0.120.0",
+    "uvicorn>=0.34.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.8.0",
+    "sqlalchemy>=2.0.36",
+    "asyncpg>=0.30.0",
+    "alembic>=1.14.0",
+    "httpx>=0.28.0",
+    "pypdf>=6.0.0",
+    "pymupdf>=1.25.0",
+    "pillow>=11.0.0",
+    "python-multipart>=0.0.18",
+    "tenacity>=9.0.0",
+    "numpy>=2.0.0",
+    "psutil>=6.0.0",
+]
+
+[project.optional-dependencies]
+parsing = [
+    "docling>=2.15.0",
+    "docling-core>=2.15.0",
+]
+observability = [
+    "opentelemetry-api>=1.29.0",
+    "opentelemetry-sdk>=1.29.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "reportlab>=4.2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", ".", "../gpuflow/src"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

@@ -1,0 +1,57 @@
+name: DocFlow CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend-linux-windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install core dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.core.lock.txt
+          pip install mypy pytest httpx
+      - name: Generate synthetic test fixtures
+        run: python fixtures/generate_mini_corpus.py
+      - name: Static type check (mypy)
+        run: mypy src --ignore-missing-imports
+      - name: Unit, contract, and security tests
+        run: python -m pytest tests/unit tests/contract tests/security -v --ignore=tests/unit/test_gpuflow_adapter.py
+      - name: Export OpenAPI v1 schema check
+        run: python scripts/export_openapi.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript check and Vite production build
+        run: npm run build
+
+  compose-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose.yaml and compose.test.yaml
+        run: |
+          docker compose -f compose.yaml config --quiet
+          docker compose -f compose.test.yaml config --quiet

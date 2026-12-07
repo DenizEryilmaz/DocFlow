@@ -1,0 +1,59 @@
+{
+  "dataset": "vidore/vidore_v3_industrial",
+  "run_type": "real_original_pdfs_no_prebaked_ocr",
+  "corpus_stats": {
+    "pdf_count": 27,
+    "total_pages_parsed": 5244,
+    "low_text_or_scanned_pages_skipped_by_fast_path": 206,
+    "low_text_page_ratio": 0.0393,
+    "indexed_page_elements": 5038,
+    "parse_and_index_wall_sec": 35.44,
+    "neural_e5_index_wall_sec": 36.38
+  },
+  "retrieval_modes": {
+    "docflow_bm25": {
+      "mode": "bm25",
+      "queries": 283,
+      "recall_at_1": 0.3216,
+      "recall_at_5": 0.5088,
+      "recall_at_10": 0.5406,
+      "mrr_at_10": 0.397,
+      "ndcg_at_5": 0.3345,
+      "bbox_anchored_hit_rate": 1.0,
+      "eval_wall_sec": 32.4
+    },
+    "docflow_hybrid_bm25_hash_baseline": {
+      "mode": "hybrid",
+      "queries": 283,
+      "recall_at_1": 0.2332,
+      "recall_at_5": 0.3852,
+      "recall_at_10": 0.4382,
+      "mrr_at_10": 0.3019,
+      "ndcg_at_5": 0.2288,
+      "bbox_anchored_hit_rate": 1.0,
+      "eval_wall_sec": 46.4
+    },
+    "docflow_neural_e5_dense": {
+      "mode": "dense",
+      "queries": 283,
+      "recall_at_1": 0.1908,
+      "recall_at_5": 0.3675,
+      "recall_at_10": 0.4594,
+      "mrr_at_10": 0.2677,
+      "ndcg_at_5": 0.2136,
+      "bbox_anchored_hit_rate": 1.0,
+      "eval_wall_sec": 60.13
+    },
+    "docflow_hybrid_bm25_neural_e5_rrf": {
+      "mode": "hybrid",
+      "queries": 283,
+      "recall_at_1": 0.318,
+      "recall_at_5": 0.4841,
+      "recall_at_10": 0.5583,
+      "mrr_at_10": 0.3899,
+      "ndcg_at_5": 0.3181,
+      "bbox_anchored_hit_rate": 1.0,
+      "eval_wall_sec": 69.02
+    }
+  }
+}

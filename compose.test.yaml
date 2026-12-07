@@ -1,0 +1,29 @@
+name: docflow-contract-tests
+
+services:
+  testdb:
+    image: postgres:16-alpine
+    tmpfs:
+      - /var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: docflow_test
+      POSTGRES_PASSWORD: docflow_test
+      POSTGRES_DB: docflow_test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docflow_test -d docflow_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+
+  tests:
+    build: .
+    volumes:
+      - ./tests:/app/tests:ro
+    environment:
+      DOCFLOW_DATABASE_URL: postgresql://docflow_test:docflow_test@testdb:5432/docflow_test
+      DOCFLOW_TEST_POSTGRES: "1"
+      DOCFLOW_LOCAL_DEV: "1"
+    depends_on:
+      testdb:
+        condition: service_healthy
+    command: ["sh", "-ec", "alembic upgrade head && python -m pytest -q"]

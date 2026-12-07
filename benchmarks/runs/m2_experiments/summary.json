@@ -1,0 +1,161 @@
+{
+  "benchmark_suite": "m2_e1_e2_e3",
+  "execution_type": "real_models_and_live_qdrant",
+  "timestamp_utc": "2026-12-06T19:56:44.447892+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0",
+    "cpu_logical_cores": 12
+  },
+  "corpus": {
+    "families": 6,
+    "revisions": 17,
+    "gold_questions": 22
+  },
+  "E1_parsing": {
+    "docling_cold_init_sec": 48.574,
+    "strategies": [
+      {
+        "parser_strategy": "native_only",
+        "pages_processed": 18,
+        "warm_makespan_sec": 1.9161,
+        "pages_per_sec": 9.39,
+        "key_field_accuracy": 0.875,
+        "scanned_page_accuracy": 0.0,
+        "escalation_ratio": 0.0,
+        "process_rss_mb": 1814.18,
+        "vram_telemetry": {
+          "nvidia_smi_used_mb": 3155,
+          "torch_max_allocated_mb": 575.17,
+          "nvidia_smi_total_mb": 8151
+        }
+      },
+      {
+        "parser_strategy": "always_docling_ocr",
+        "pages_processed": 18,
+        "warm_makespan_sec": 16.7533,
+        "pages_per_sec": 1.07,
+        "key_field_accuracy": 1.0,
+        "scanned_page_accuracy": 1.0,
+        "escalation_ratio": 1.0,
+        "process_rss_mb": 1445.04,
+        "vram_telemetry": {
+          "nvidia_smi_used_mb": 3150,
+          "torch_max_allocated_mb": 575.17,
+          "nvidia_smi_total_mb": 8151
+        }
+      },
+      {
+        "parser_strategy": "adaptive_router",
+        "pages_processed": 18,
+        "warm_makespan_sec": 8.216,
+        "pages_per_sec": 2.19,
+        "key_field_accuracy": 1.0,
+        "scanned_page_accuracy": 1.0,
+        "escalation_ratio": 0.1111,
+        "process_rss_mb": 1230.79,
+        "vram_telemetry": {
+          "nvidia_smi_used_mb": 3150,
+          "torch_max_allocated_mb": 575.17,
+          "nvidia_smi_total_mb": 8151
+        }
+      }
+    ],
+    "acceptance_gate_check": {
+      "quality_loss_pp_vs_always_heavy": 0.0,
+      "quality_gate_max_2pp_passed": true,
+      "makespan_reduction_pct_vs_always_heavy": 50.96,
+      "speed_gate_min_20pct_passed": true
+    }
+  },
+  "E2_retrieval": {
+    "qdrant_backend": "live_docker_qdrant",
+    "embedding_model_id": "intfloat/multilingual-e5-small",
+    "reranker_model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "neural_model_load_sec": 18.026,
+    "corpus_ingest_into_qdrant_sec": 11.872,
+    "total_pages_indexed": 18,
+    "vram_after_models_loaded": {
+      "nvidia_smi_used_mb": 4506,
+      "torch_max_allocated_mb": 1941.7,
+      "nvidia_smi_total_mb": 8151
+    },
+    "configurations": [
+      {
+        "config": "qdrant_bm25",
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "exact_sku_top1_accuracy": 1.0,
+        "end_to_end_accuracy": 1.0,
+        "p50_latency_ms": 40.666,
+        "p95_latency_ms": 70.858
+      },
+      {
+        "config": "qdrant_neural_dense",
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "exact_sku_top1_accuracy": 1.0,
+        "end_to_end_accuracy": 1.0,
+        "p50_latency_ms": 40.679,
+        "p95_latency_ms": 58.008
+      },
+      {
+        "config": "qdrant_hybrid_rrf",
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "exact_sku_top1_accuracy": 1.0,
+        "end_to_end_accuracy": 1.0,
+        "p50_latency_ms": 51.404,
+        "p95_latency_ms": 103.357
+      },
+      {
+        "config": "qdrant_hybrid_rrf_rerank",
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "exact_sku_top1_accuracy": 1.0,
+        "end_to_end_accuracy": 1.0,
+        "p50_latency_ms": 80.092,
+        "p95_latency_ms": 111.184
+      }
+    ]
+  },
+  "E3_revision_resolver": {
+    "variants": [
+      {
+        "resolver_variant": "unfiltered_rag",
+        "operational_questions": 21,
+        "wrong_revision_count": 9,
+        "wrong_revision_rate": 0.4286,
+        "valid_evidence_recall_at_5": 1.0,
+        "status_accuracy": 0.7143,
+        "conflict_abstain_f1": 0.0
+      },
+      {
+        "resolver_variant": "metadata_approved_only_filter",
+        "operational_questions": 21,
+        "wrong_revision_count": 9,
+        "wrong_revision_rate": 0.4286,
+        "valid_evidence_recall_at_5": 1.0,
+        "status_accuracy": 0.7143,
+        "conflict_abstain_f1": 0.0
+      },
+      {
+        "resolver_variant": "full_docflow_resolver",
+        "operational_questions": 21,
+        "wrong_revision_count": 0,
+        "wrong_revision_rate": 0.0,
+        "valid_evidence_recall_at_5": 1.0,
+        "status_accuracy": 1.0,
+        "conflict_abstain_f1": 1.0
+      }
+    ]
+  }
+}

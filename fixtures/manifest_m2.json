@@ -1,0 +1,306 @@
+{
+  "corpus_version": "m2-dev-v1",
+  "license": "CC0-1.0 / Apache-2.0 (100% synthetic)",
+  "reference_today": "2026-12-06",
+  "families": [
+    {
+      "code": "AX-200",
+      "title": "AX-200 Endüstriyel Pompa Bakım Kılavuzu",
+      "document_type": "maintenance_manual",
+      "data_classification": "synthetic",
+      "revisions": [
+        {
+          "revision_label": "R1",
+          "filename": "ax200_r1.pdf",
+          "status": "approved",
+          "valid_from": "2025-01-01",
+          "status_effective_at": "2025-01-01T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "AX-200"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "R2-A",
+          "filename": "ax200_r2_a.pdf",
+          "status": "approved",
+          "valid_from": "2026-03-01",
+          "status_effective_at": "2026-03-01T00:00:00Z",
+          "supersedes_label": "R1",
+          "applicability": {
+            "product_codes": [
+              "AX-200"
+            ],
+            "variants": [
+              "AX-200A"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "R2-B",
+          "filename": "ax200_r2_b.pdf",
+          "status": "approved",
+          "valid_from": "2026-03-01",
+          "status_effective_at": "2026-03-01T00:00:00Z",
+          "supersedes_label": "R1",
+          "applicability": {
+            "product_codes": [
+              "AX-200"
+            ],
+            "variants": [
+              "AX-200B"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "R3-DRAFT",
+          "filename": "ax200_r3_draft.pdf",
+          "status": "draft",
+          "valid_from": "2026-11-01",
+          "status_effective_at": "2026-11-01T00:00:00Z",
+          "supersedes_label": "R2-A",
+          "applicability": {
+            "product_codes": [
+              "AX-200"
+            ],
+            "variants": [
+              "AX-200A"
+            ]
+          },
+          "authority_rank": 100
+        }
+      ]
+    },
+    {
+      "code": "QC-710",
+      "title": "QC-710 Rotor Shaft Quality Inspection Procedure",
+      "document_type": "quality_procedure",
+      "data_classification": "internal",
+      "revisions": [
+        {
+          "revision_label": "R1",
+          "filename": "qc710_r1_withdrawn.pdf",
+          "status": "withdrawn",
+          "retroactive_withdrawn": true,
+          "valid_from": "2024-05-01",
+          "status_effective_at": "2025-01-15T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "QC-710"
+            ],
+            "variants": [
+              "QC-710-STD"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "R2",
+          "filename": "qc710_r2_std.pdf",
+          "status": "approved",
+          "valid_from": "2025-02-01",
+          "status_effective_at": "2025-02-01T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "QC-710"
+            ],
+            "variants": [
+              "QC-710-STD"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "R3-SCANNED",
+          "filename": "qc710_r3_hd_scanned.pdf",
+          "status": "approved",
+          "valid_from": "2026-07-01",
+          "status_effective_at": "2026-07-01T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "QC-710"
+            ],
+            "variants": [
+              "QC-710-HD"
+            ]
+          },
+          "authority_rank": 100
+        }
+      ]
+    },
+    {
+      "code": "SB-404",
+      "title": "SB-404 Hidrolik Tahliye Valfi Servis Bülteni",
+      "document_type": "service_bulletin",
+      "data_classification": "synthetic",
+      "revisions": [
+        {
+          "revision_label": "SB-404-A",
+          "filename": "sb404_a.pdf",
+          "status": "approved",
+          "valid_from": "2026-04-01",
+          "status_effective_at": "2026-04-01T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "SB-404"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "SB-404-B",
+          "filename": "sb404_b.pdf",
+          "status": "approved",
+          "valid_from": "2026-04-15",
+          "status_effective_at": "2026-04-15T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "SB-404"
+            ]
+          },
+          "authority_rank": 100
+        }
+      ]
+    },
+    {
+      "code": "EL-330",
+      "title": "EL-330 Orta Gerilim Kesici Teknik Kılavuzu",
+      "document_type": "datasheet",
+      "data_classification": "synthetic",
+      "revisions": [
+        {
+          "revision_label": "EL-R1",
+          "filename": "el330_r1.pdf",
+          "status": "approved",
+          "valid_from": "2024-06-01",
+          "status_effective_at": "2024-06-01T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "EL-330"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "EL-R2",
+          "filename": "el330_r2_mixed.pdf",
+          "status": "approved",
+          "valid_from": "2026-01-15",
+          "status_effective_at": "2026-01-15T00:00:00Z",
+          "supersedes_label": "EL-R1",
+          "applicability": {
+            "product_codes": [
+              "EL-330"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "EL-R3-DRAFT",
+          "filename": "el330_r3_draft.pdf",
+          "status": "draft",
+          "valid_from": "2026-11-15",
+          "status_effective_at": "2026-11-15T00:00:00Z",
+          "supersedes_label": "EL-R2",
+          "applicability": {
+            "product_codes": [
+              "EL-330"
+            ]
+          },
+          "authority_rank": 100
+        }
+      ]
+    },
+    {
+      "code": "PN-880",
+      "title": "PN-880 / PN-880X Pneumatic Actuator Specifications",
+      "document_type": "specification",
+      "data_classification": "synthetic",
+      "revisions": [
+        {
+          "revision_label": "PN-EU",
+          "filename": "pn880_eu.pdf",
+          "status": "approved",
+          "valid_from": "2025-05-01",
+          "status_effective_at": "2025-05-01T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "PN-880"
+            ],
+            "regions": [
+              "EU"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "PN-NA",
+          "filename": "pn880_na.pdf",
+          "status": "approved",
+          "valid_from": "2025-05-01",
+          "status_effective_at": "2025-05-01T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "PN-880"
+            ],
+            "regions": [
+              "NA"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "PN-880X-R1",
+          "filename": "pn880x_r1.pdf",
+          "status": "approved",
+          "valid_from": "2025-09-01",
+          "status_effective_at": "2025-09-01T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "PN-880X"
+            ]
+          },
+          "authority_rank": 100
+        }
+      ]
+    },
+    {
+      "code": "TH-510",
+      "title": "TH-510 Isıl İşlem Fırını Kalibrasyon Belgeleri",
+      "document_type": "calibration_standard",
+      "data_classification": "synthetic",
+      "revisions": [
+        {
+          "revision_label": "RN-1",
+          "filename": "th510_plant_note.pdf",
+          "status": "approved",
+          "valid_from": "2026-01-10",
+          "status_effective_at": "2026-01-10T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "TH-510"
+            ]
+          },
+          "authority_rank": 100
+        },
+        {
+          "revision_label": "STD-2",
+          "filename": "th510_corp_std.pdf",
+          "status": "approved",
+          "valid_from": "2026-02-01",
+          "status_effective_at": "2026-02-01T00:00:00Z",
+          "applicability": {
+            "product_codes": [
+              "TH-510"
+            ]
+          },
+          "authority_rank": 200
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+name: docflow-local-v1
+
+x-common-env: &common-env
+  DOCFLOW_DATABASE_URL: postgresql://docflow:${DOCFLOW_DB_PASSWORD:-docflow_dev_local}@postgres:5432/docflow
+  DOCFLOW_PACKAGES_DIR: /var/lib/docflow/packages
+  DOCFLOW_ARTIFACT_ROOT: /var/lib/docflow/artifacts
+  DOCFLOW_LOCAL_DEV: "1"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: docflow
+      POSTGRES_PASSWORD: ${DOCFLOW_DB_PASSWORD:-docflow_dev_local}
+      POSTGRES_DB: docflow
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - docflow_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docflow -d docflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+
+  migrate:
+    build: .
+    image: docflow:dev
+    environment: *common-env
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    image: docflow:dev
+    environment: *common-env
+    ports:
+      - "127.0.0.1:14000:8000"
+    volumes:
+      - docflow_artifacts:/var/lib/docflow/artifacts
+      - docflow_packages:/var/lib/docflow/packages
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    image: docflow:dev
+    environment: *common-env
+    command: ["python", "-m", "docflow.ingestion.worker"]
+    volumes:
+      - docflow_artifacts:/var/lib/docflow/artifacts
+      - docflow_packages:/var/lib/docflow/packages
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  docflow_pg:
+  docflow_artifacts:
+  docflow_packages:

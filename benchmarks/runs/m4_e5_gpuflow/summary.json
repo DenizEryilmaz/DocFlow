@@ -1,0 +1,76 @@
+{
+  "experiment": "E5_gpuflow_scheduling",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060",
+  "doc_count": 4,
+  "real_host_8gb_vram": {
+    "sequential": {
+      "run_type": "real",
+      "status": "failed",
+      "wall_sec": 36.9686,
+      "model_loads": 1,
+      "model_switches": 0,
+      "model_unloads": 1,
+      "completed_tasks": 4,
+      "pytorch_peak_vram_mb": 575.17
+    },
+    "stage_batching": {
+      "run_type": "real",
+      "status": "failed",
+      "wall_sec": 1.6394,
+      "model_loads": 0,
+      "model_switches": 0,
+      "model_unloads": 0,
+      "completed_tasks": 4,
+      "pytorch_peak_vram_mb": 436.06
+    },
+    "resource_aware": {
+      "run_type": "real",
+      "status": "failed",
+      "wall_sec": 1.5172,
+      "model_loads": 0,
+      "model_switches": 0,
+      "model_unloads": 0,
+      "completed_tasks": 4,
+      "pytorch_peak_vram_mb": 436.06
+    }
+  },
+  "tight_1200mb_vram_cap": {
+    "sequential": {
+      "run_type": "real_models_simulated_1200mb_vram_cap",
+      "status": "completed",
+      "wall_sec": 53.7738,
+      "model_loads": 8,
+      "model_switches": 7,
+      "model_unloads": 8,
+      "completed_tasks": 12,
+      "pytorch_peak_vram_mb": 1109.61
+    },
+    "stage_batching": {
+      "run_type": "real_models_simulated_1200mb_vram_cap",
+      "status": "completed",
+      "wall_sec": 15.914,
+      "model_loads": 2,
+      "model_switches": 1,
+      "model_unloads": 2,
+      "completed_tasks": 12,
+      "pytorch_peak_vram_mb": 1109.61
+    },
+    "resource_aware": {
+      "run_type": "real_models_simulated_1200mb_vram_cap",
+      "status": "completed",
+      "wall_sec": 16.6368,
+      "model_loads": 2,
+      "model_switches": 1,
+      "model_unloads": 2,
+      "completed_tasks": 12,
+      "pytorch_peak_vram_mb": 1109.61
+    }
+  },
+  "tight_vram_comparison": {
+    "sequential_switches": 7,
+    "resource_aware_switches": 1,
+    "switch_reduction_pct": 85.71,
+    "makespan_reduction_pct": 69.06
+  }
+}

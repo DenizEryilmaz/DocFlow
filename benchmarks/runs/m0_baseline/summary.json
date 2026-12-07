@@ -1,0 +1,61 @@
+{
+  "benchmark_id": "m0_cpu_baseline",
+  "execution_type": "real_cpu_execution_with_non_neural_hash_dense_baseline",
+  "timestamp_utc": "2026-12-06T15:19:42.738038+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0",
+    "cpu_logical_cores": 12,
+    "process_rss_before_mb": 79.57,
+    "process_rss_after_ingest_mb": 91.99,
+    "dense_embedder_id": "char-word-ngram-hash-384-baseline",
+    "parser_name": "pymupdf-baseline (OCR disabled in M0 CPU baseline)"
+  },
+  "ingestion": {
+    "revisions_ingested": 9,
+    "makespan_sec": 0.6408,
+    "pages_per_sec": 14.04
+  },
+  "docflow_resolver_results": [
+    {
+      "retrieval_mode": "bm25",
+      "total_questions": 10,
+      "status_accuracy": 1.0,
+      "revision_exact_match": 1.0,
+      "numeric_unit_exact_accuracy": 1.0,
+      "wrong_operational_revision_count": 0,
+      "claim_valid_evidence_id_rate": 1.0,
+      "p50_latency_ms": 0.923,
+      "max_latency_ms": 1.628
+    },
+    {
+      "retrieval_mode": "dense",
+      "total_questions": 10,
+      "status_accuracy": 1.0,
+      "revision_exact_match": 1.0,
+      "numeric_unit_exact_accuracy": 1.0,
+      "wrong_operational_revision_count": 0,
+      "claim_valid_evidence_id_rate": 1.0,
+      "p50_latency_ms": 1.155,
+      "max_latency_ms": 1.48
+    },
+    {
+      "retrieval_mode": "hybrid",
+      "total_questions": 10,
+      "status_accuracy": 1.0,
+      "revision_exact_match": 1.0,
+      "numeric_unit_exact_accuracy": 1.0,
+      "wrong_operational_revision_count": 0,
+      "claim_valid_evidence_id_rate": 1.0,
+      "p50_latency_ms": 1.119,
+      "max_latency_ms": 1.787
+    }
+  ],
+  "naive_unfiltered_rag_comparison": {
+    "baseline": "unfiltered_naive_rag",
+    "operational_questions": 9,
+    "wrong_or_unsafe_revision_count": 4,
+    "wrong_revision_rate": 0.4444
+  },
+  "sample_compare_r1_vs_r2a_changes": 14
+}
