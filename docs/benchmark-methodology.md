@@ -47,3 +47,18 @@ python benchmarks/run_m4_e5_gpuflow.py --scenario host
 | `resource_aware` | 1 | 38,21 sn | 933 MiB | 4.906 MiB |
 
 Süreler politika başına bir koşudan geliyor. Cihaz geneli VRAM örnekleri diğer süreçlerin kullanımını da içeriyor. [Canlı ölçüm raporu ve telemetri](../benchmarks/runs/m4_e5_gpuflow_live/)
+
+### Genişletilmiş canlı RTX 5060 ölçümü
+
+M2 sentetik belge setinin **17 PDF’si** üzerinde iki politika ayrı Python süreçlerinde çalıştırıldı. Her koşu 51 görevi tamamladı ve 141 E5 embedding’ini CUDA üzerinde üretti. Docling CUDA kullandı. RapidOCR için ONNX CUDA sağlayıcısı kurulu olmadığından taranmış sayfalardaki OCR alt aşaması CPU kullandı.
+
+| Politika | Model geçişi | Süre | PyTorch tepe ayırımı |
+| --- | ---: | ---: | ---: |
+| [`sequential`](../benchmarks/runs/m4_e5_gpuflow_live_17/sequential/summary.json) | 33 | 185,94 sn | 1.109,36 MiB |
+| [`resource_aware`](../benchmarks/runs/m4_e5_gpuflow_live_17/resource_aware/summary.json) | 1 | 65,08 sn | 933,21 MiB |
+
+Her politika bir kez çalıştırıldı. Sonuçlar bu iş yükündeki zamanlama ve model taşıma farkını gösterir. OCR doğruluğu için OCRTurk sonuçları ayrı değerlendirilir. Aynı belge sayısı ve farklı politikalar için aşağıdaki komutu ayrı süreçlerde çalıştırın.
+
+```powershell
+python benchmarks/run_m4_e5_gpuflow.py --scenario host --documents 17 --policy resource_aware --host-ram-safety-margin-mib 0
+```

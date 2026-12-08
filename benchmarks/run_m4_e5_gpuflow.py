@@ -97,6 +97,7 @@ def run_e5(
     mode: str = "all",
     policies: tuple[str, ...] = POLICIES,
     host_ram_safety_margin_mib: int = 1024,
+    document_count: int = 4,
 ) -> dict:
     started = datetime.now(timezone.utc)
     if out_dir is None:
@@ -107,6 +108,14 @@ def run_e5(
 
     generate_m2_corpus()
     pdfs = sorted(M2_DOCS_DIR.glob("*.pdf"))
+    if not 1 <= document_count <= len(pdfs):
+        raise ValueError(f"document_count must be between 1 and {len(pdfs)}")
+    if document_count == 4:
+        selected_paths = pdfs[:2] + pdfs[-2:]
+    elif document_count == 1:
+        selected_paths = pdfs[:1]
+    else:
+        selected_paths = [pdfs[index * (len(pdfs) - 1) // (document_count - 1)] for index in range(document_count)]
     selected = [
         IngestionItem(
             doc_id=pdf.stem,
@@ -114,7 +123,7 @@ def run_e5(
             sha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),
             always_docling=True,
         )
-        for pdf in pdfs[:2] + pdfs[-2:]
+        for pdf in selected_paths
     ]
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if mode in {"host", "all"} and device != "cuda":
@@ -168,6 +177,7 @@ if __name__ == "__main__":
     parser.add_argument("--scenario", choices=("host", "simulated", "all"), default="all")
     parser.add_argument("--policy", choices=POLICIES, action="append", help="Repeat to run multiple policies.")
     parser.add_argument("--host-ram-safety-margin-mib", type=int, default=1024)
+    parser.add_argument("--documents", type=int, default=4, help="Number of PDFs sampled across the M2 corpus.")
     args = parser.parse_args()
     if args.host_ram_safety_margin_mib < 0:
         parser.error("--host-ram-safety-margin-mib must be non-negative")
@@ -176,6 +186,7 @@ if __name__ == "__main__":
         mode=args.scenario,
         policies=tuple(dict.fromkeys(args.policy)) if args.policy else POLICIES,
         host_ram_safety_margin_mib=args.host_ram_safety_margin_mib,
+        document_count=args.documents,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if any(

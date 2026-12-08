@@ -1,0 +1,165 @@
+{
+  "experiment": "E5_gpuflow_scheduling",
+  "started_at": "2026-12-07T23:42:54.092258+00:00",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060",
+  "pytorch_version": "2.12.0+cu130",
+  "documents": [
+    "ax200_r1",
+    "ax200_r2_a",
+    "ax200_r2_b",
+    "ax200_r3_draft",
+    "el330_r1",
+    "el330_r2_mixed",
+    "el330_r3_draft",
+    "pn880_eu",
+    "pn880_na",
+    "pn880x_r1",
+    "qc710_r1_withdrawn",
+    "qc710_r2_std",
+    "qc710_r3_hd_scanned",
+    "sb404_a",
+    "sb404_b",
+    "th510_corp_std",
+    "th510_plant_note"
+  ],
+  "scenarios": {
+    "host": {
+      "admission": "measured_host_resources",
+      "policies": {
+        "resource_aware": {
+          "status": "completed",
+          "wall_sec": 65.0837,
+          "gpuflow_version": "0.3.0",
+          "model_loads": 2,
+          "model_switches": 1,
+          "model_unloads": 2,
+          "completed_tasks": 51,
+          "embedded_documents": [
+            {
+              "doc_id": "ax200_r1",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "th510_plant_note",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "ax200_r2_a",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "th510_corp_std",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "sb404_b",
+              "embedding_count": 10,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "ax200_r2_b",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "ax200_r3_draft",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "el330_r1",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "sb404_a",
+              "embedding_count": 10,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "el330_r2_mixed",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "el330_r3_draft",
+              "embedding_count": 9,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "pn880_eu",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "qc710_r3_hd_scanned",
+              "embedding_count": 2,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "pn880_na",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "qc710_r2_std",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "qc710_r1_withdrawn",
+              "embedding_count": 10,
+              "embedding_device": "cuda:0"
+            },
+            {
+              "doc_id": "pn880x_r1",
+              "embedding_count": 8,
+              "embedding_device": "cuda:0"
+            }
+          ],
+          "failed_tasks": {},
+          "blocked_tasks": {},
+          "cleanup_errors": [],
+          "telemetry_errors": [],
+          "pytorch_peak_allocated_mib": 933.21,
+          "resources_before": {
+            "total_vram_mb": 8151,
+            "free_vram_mb": 5813,
+            "reserved_vram_mb": 0,
+            "total_ram_mb": 15749,
+            "free_ram_mb": 2381,
+            "reserved_ram_mb": 0,
+            "device_id": "gpu:0",
+            "source": "nvidia-smi",
+            "gpu_available": true,
+            "probe_ok": true,
+            "error": "",
+            "timestamp": "2026-12-07T23:42:55.808433+00:00"
+          },
+          "resources_after": {
+            "total_vram_mb": 8151,
+            "free_vram_mb": 5170,
+            "reserved_vram_mb": 0,
+            "total_ram_mb": 15749,
+            "free_ram_mb": 2758,
+            "reserved_ram_mb": 0,
+            "device_id": "gpu:0",
+            "source": "nvidia-smi",
+            "gpu_available": true,
+            "probe_ok": true,
+            "error": "",
+            "timestamp": "2026-12-07T23:44:00.975503+00:00"
+          },
+          "ram_safety_margin_mib": 0,
+          "vram_safety_margin_mib": 512,
+          "telemetry": "telemetry_host_resource_aware.jsonl"
+        }
+      }
+    }
+  }
+}

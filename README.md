@@ -44,7 +44,14 @@ DocFlow PDF ve görselleri yerelde işleyerek RAG için belge paketlerine dönü
 
 On 180 original OCRTurk pages, PyMuPDF reached **0.846 mean token F1** and **0.944 Turkish diacritic recall**. A separate comparison covers the speed and extraction trade-offs between the native, Docling, and adaptive profiles. [Full OCRTurk report](./benchmarks/runs/external_ocrturk/summary.json) · [Profile comparison](./benchmarks/runs/stage4a_ocrturk_3way/summary.json)
 
-The optional **GPUFlow adapter** coordinates CPU preflight, Docling OCR, and downstream embeddings in batches. In a live four-PDF RTX 5060 run, stage batching and resource-aware scheduling each reduced model switches from **7 to 1**. All three policies completed the workload and generated embeddings on CUDA. [Adapter](./src/docflow/integrations/gpuflow_adapter.py) · [Benchmark method and results](./docs/benchmark-methodology.md#gpu-scheduling-e5)
+The optional **GPUFlow adapter** coordinates CPU preflight, Docling, and downstream embeddings. Both policies completed 51 tasks and 141 CUDA embeddings on the same 17 synthetic PDFs on an RTX 5060.
+
+| Policy | Model switches | Elapsed time | Peak PyTorch allocation |
+| --- | ---: | ---: | ---: |
+| Sequential | 33 | 185.94 s | 1,109.36 MiB |
+| Resource-aware | **1** | **65.08 s** | **933.21 MiB** |
+
+Each policy ran once. The RapidOCR stage used CPU, and the earlier OCRTurk experiment measures extraction accuracy separately. [Benchmark method, raw reports, and reproduction command](./docs/benchmark-methodology.md#gpu-scheduling-e5)
 
 ## Documentation
 
