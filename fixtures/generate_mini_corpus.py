@@ -57,18 +57,28 @@ def _build_native_pdf_with_table(
     n_cols = len(table_headers)
     col_widths = [185, 115, 195] if n_cols == 3 else [int(495 / n_cols)] * n_cols
     top_y = 215
-    row_h = 28
 
     y = top_y
     for r_idx, row in enumerate(all_rows):
+        # PyMuPDF omits the entire cell when the wrapped text does not fit.
+        # Measure with the selected font before drawing so the grid still aligns.
+        row_h = 28.0
         x = 50
-        for c_idx, cell_text in enumerate(row):
-            w = col_widths[c_idx]
+        for w, cell_text in zip(col_widths, row, strict=True):
+            inner = fitz.Rect(x + 6, y + 6, x + w - 6, y + row_h - 4)
+            remaining = page.new_shape().insert_textbox(inner, cell_text, fontsize=9.5, fontname=font_name)
+            if remaining < 0:
+                row_h += 1 - remaining
+            x += w
+
+        x = 50
+        for w, cell_text in zip(col_widths, row, strict=True):
             rect = fitz.Rect(x, y, x + w, y + row_h)
             fill = (0.92, 0.94, 0.97) if r_idx == 0 else None
             page.draw_rect(rect, color=(0.2, 0.2, 0.2), fill=fill, width=0.8)
             inner = fitz.Rect(x + 6, y + 6, x + w - 6, y + row_h - 4)
-            page.insert_textbox(inner, cell_text, fontsize=9.5, fontname=font_name)
+            if page.insert_textbox(inner, cell_text, fontsize=9.5, fontname=font_name) < 0:
+                raise ValueError(f"Fixture table cell did not fit: {cell_text!r}")
             x += w
         y += row_h
 
